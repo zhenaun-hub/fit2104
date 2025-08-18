@@ -1,0 +1,73 @@
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- Drop existing tables (if any) to allow re-creation (incase i rerun this sql script again)
+DROP TABLE IF EXISTS `volunteer_event`;
+DROP TABLE IF EXISTS `events`;
+DROP TABLE IF EXISTS `volunteers`;
+DROP TABLE IF EXISTS `organisations`;
+DROP TABLE IF EXISTS `users`;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+
+CREATE TABLE `users` (
+  `user_id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `username` VARCHAR(100) NOT NULL,
+  `password` VARCHAR(255) NOT NULL,
+  PRIMARY KEY (`user_id`),
+  UNIQUE KEY `uk_users_username` (`username`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+CREATE TABLE `organisations` (
+  `organisation_id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `org_name` VARCHAR(200) NOT NULL,
+  `contact_person_full_name` VARCHAR(200) NOT NULL,
+  `email` VARCHAR(254) NULL,
+  `phone` VARCHAR(30) NULL,
+  PRIMARY KEY (`organisation_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+CREATE TABLE `volunteers` (
+  `volunteer_id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `full_name` VARCHAR(200) NOT NULL,
+  `email` VARCHAR(254) NULL,
+  `phone` VARCHAR(30) NULL,
+  `skills` TEXT NULL,
+  `profile_picture` VARCHAR(512) NULL,
+  `status` VARCHAR(50) NOT NULL DEFAULT 'active',
+  PRIMARY KEY (`volunteer_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+CREATE TABLE `events` (
+  `event_id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(200) NOT NULL,
+  `location` VARCHAR(255) NULL,
+  `description` TEXT NULL,
+  `date` DATETIME NOT NULL,
+  `organisation_id` BIGINT UNSIGNED NOT NULL,
+  PRIMARY KEY (`event_id`),
+  KEY `idx_events_organisation_id` (`organisation_id`),
+  CONSTRAINT `fk_events_organisation`
+    FOREIGN KEY (`organisation_id`) REFERENCES `organisations` (`organisation_id`)
+    ON UPDATE CASCADE ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+CREATE TABLE `volunteer_event` (
+  `event_id` BIGINT UNSIGNED NOT NULL,
+  `volunteer_id` BIGINT UNSIGNED NOT NULL,
+  PRIMARY KEY (`event_id`, `volunteer_id`),
+  KEY `idx_volunteer_event_volunteer_id` (`volunteer_id`),
+  CONSTRAINT `fk_volunteer_event_event`
+    FOREIGN KEY (`event_id`) REFERENCES `events` (`event_id`)
+    ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT `fk_volunteer_event_volunteer`
+    FOREIGN KEY (`volunteer_id`) REFERENCES `volunteers` (`volunteer_id`)
+    ON UPDATE CASCADE ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
