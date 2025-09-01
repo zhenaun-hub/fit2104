@@ -1,4 +1,4 @@
-List of pages
+**List of pages**
 
 - Home Page
 
