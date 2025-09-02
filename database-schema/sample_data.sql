@@ -30,25 +30,25 @@ VALUES ('River Helpers', 'Mia Thompson', 'contact@riverhelpers.org', '+61 3 9000
 -- VOLUNTEERS
 INSERT INTO `volunteers` (`full_name`, `email`, `phone`, `skills`, `profile_picture`, `status`)
 VALUES ('Aria Lewis', 'aria.lewis@example.com', '+61 412 000 001', 'First aid; Event setup',
-        'uploads/profiles/v001.jpg', 'active'),
+        'uploads/profiles/v001.jpg', 1),
        ('Benjamin Hall', 'ben.hall@example.com', '+61 412 000 002', 'Food handling; Logistics',
-        'uploads/profiles/v002.jpg', 'active'),
+        'uploads/profiles/v002.jpg', 1),
        ('Charlotte King', 'charlotte.king@example.com', '+61 412 000 003', 'Tutoring; Mentoring',
-        'uploads/profiles/v003.jpg', 'active'),
+        'uploads/profiles/v003.jpg', 0),
        ('Daniel Wright', 'daniel.wright@example.com', '+61 412 000 004', 'IT support; Web updates',
-        'uploads/profiles/v004.jpg', 'active'),
+        'uploads/profiles/v004.jpg', 0),
        ('Emily Scott', 'emily.scott@example.com', '+61 412 000 005', 'Gardening; Planting; Mulching',
-        'uploads/profiles/v005.jpg', 'active'),
+        'uploads/profiles/v005.jpg', 0),
        ('Felix Turner', 'felix.turner@example.com', '+61 412 000 006', 'Transport; Heavy lifting',
-        'uploads/profiles/v006.jpg', 'inactive'),
+        'uploads/profiles/v006.jpg', 1),
        ('Grace Adams', 'grace.adams@example.com', '+61 412 000 007', 'Photography; Social media',
-        'uploads/profiles/v007.jpg', 'active'),
+        'uploads/profiles/v007.jpg', 0),
        ('Hugo Baker', 'hugo.baker@example.com', '+61 412 000 008', 'Cooking; Packing hampers',
-        'uploads/profiles/v008.jpg', 'active'),
+        'uploads/profiles/v008.jpg', 0),
        ('Ivy Parker', 'ivy.parker@example.com', '+61 412 000 009', 'Animal care; Admin', 'uploads/profiles/v009.jpg',
-        'active'),
+        0),
        ('Jay Cooper', 'jay.cooper@example.com', '+61 412 000 010', 'Public speaking; Fundraising',
-        'uploads/profiles/v010.jpg', 'active');
+        'uploads/profiles/v010.jpg', 1);
 
 -- EVENTS (organisation_id 1..10 exist from previous insert)
 INSERT INTO `events` (`title`, `location`, `description`, `date`, `organisation_id`)
