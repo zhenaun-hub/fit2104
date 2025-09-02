@@ -26,7 +26,7 @@ require __DIR__ . '/components/footer.php';
                 <h1 class="display-5 fw-semibold">Connect volunteers, organisations, and community events</h1>
                 <p class="lead text-secondary mt-3">This web application for CommunityLink helps manage event planning, volunteering and partner recruitment management.</p>
                 <div class="mt-4 d-flex gap-2">
-                    <a class="btn btn-primary btn-lg" href="volunteer_registration_form.php">Become a volunteer</a>
+                    <a class="btn btn-primary btn-lg" href="volunteers/volunteer_registration_form.php">Become a volunteer</a>
                     <a class="btn btn-outline-primary btn-lg" href="#">Browse events</a>
                 </div>
             </div>
@@ -61,7 +61,7 @@ require __DIR__ . '/components/footer.php';
                 <div class="card-body">
                     <h5 class="card-title">Volunteer</h5>
                     <p class="card-text">Register your interest to help at markets, workshops, festivals, and more.</p>
-                    <a href="volunteer_registration_form.php" class="btn btn-primary">Volunteer signup</a>
+                    <a href="volunteers/volunteer_registration_form.php" class="btn btn-primary">Volunteer signup</a>
                 </div>
             </div>
         </div>
