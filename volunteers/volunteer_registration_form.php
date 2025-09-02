@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     // Move to /uploads with a unique filename
                     $ext = $allowed[$mime];
-                    $uploadsDir = __DIR__ . '/uploads';
+                    $uploadsDir = dirname(__DIR__) . '/uploads';
                     if (!is_dir($uploadsDir)) {
                         mkdir($uploadsDir, 0775, true);
                     }
