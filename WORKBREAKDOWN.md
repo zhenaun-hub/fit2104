@@ -1,6 +1,6 @@
 **List of pages**
 
-- Home Page ✅
+- Home Page ✅ (FAYE)
 
 - Contact Us
 
@@ -15,7 +15,7 @@
   - Update/modify
   - Delete event
   - Assign event to volunteer
-- Volunteer pages **(visible to admin only)**
+- Volunteer pages **(visible to admin only)**  (AUN)
   - Register/ express interest as volunteer (profile picture upload) **(visible to public)**
   - List volunteers
   - Add volunteers
