@@ -21,7 +21,7 @@ function renderNavbar(string $active = ''): void
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                 <li class="nav-item"><a class="nav-link{$homeActive}" href="index.php">Home</a></li>
                 <li class="nav-item"><a class="nav-link{$eventsActive}" href="#">Events</a></li>
-                <li class="nav-item"><a class="nav-link{$volunteerActive}" href="volunteer_registration_form.php">Volunteer signup</a></li>
+                <li class="nav-item"><a class="nav-link{$volunteerActive}" href="/../volunteers/volunteer_registration_form.php">Volunteer signup</a></li>
                 <li class="nav-item"><a class="nav-link{$organisationActive}" href="organisation_registration_form.php">Organisation signup</a></li>
                 <li class="nav-item"><a class="nav-link{$loginActive}" href="login.php">Admin login</a></li>
             </ul>
