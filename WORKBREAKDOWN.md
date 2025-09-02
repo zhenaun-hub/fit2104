@@ -1,6 +1,6 @@
 **List of pages**
 
-- Home Page
+- Home Page ✅
 
 - Contact Us
 
