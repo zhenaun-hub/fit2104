@@ -5,7 +5,6 @@ function app_base(): string
 {
     $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/');
     $parts = explode('/', trim($script, '/'));
-    // If URL looks like /Lab02_Group11/anything, base is "/Lab02_Group11"
     return count($parts) > 1 ? '/' . $parts[0] : '';
 }
 
