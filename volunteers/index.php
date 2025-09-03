@@ -196,7 +196,11 @@ require_once __DIR__ . '/../components/footer.php';
                                         </div>
                                     <?php endif; ?>
                                     <div>
-                                        <div class="fw-semibold"><?= e($r['full_name']) ?></div>
+                                        <div class="fw-semibold">
+                                            <a href="<?= e($BASE) ?>/view.php?id=<?= (int)$r['volunteer_id'] ?>">
+                                                <?= e($r['full_name']) ?>
+                                            </a>
+                                        </div>
                                         <?php if (!empty($r['skills'])): ?>
                                             <div class="text-muted small">
                                                 <?= e(mb_strimwidth((string)$r['skills'], 0, 80, '…')) ?>

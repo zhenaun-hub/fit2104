@@ -4,14 +4,37 @@ declare(strict_types=1);
 require_once __DIR__ . '/../db.php';
 $dbh = getPdoConnection();
 
+// Accepts formats like "0412 345 678", "+61 412 345 678", "03 9123 4567" etc.
+// Returns "+61XXXXXXXXX" on success, or null on invalid.
+function normalize_au_phone(string $raw): ?string {
+    $s = preg_replace('/\s+|[-().]/', '', $raw); // remove spaces, dashes, parentheses, dots
+    // Match: 0X######## or +61X######## where X in 2,3,4,7,8; exactly 9 more digits
+    if (preg_match('/^(?:\+?61|0)([2-478]\d{8})$/', $s, $m)) {
+        return '+61' . $m[1];
+    }
+    return null;
+}
+
 $errors = [];
 $success = false;
+
+
 
 // Handle form POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $full_name = trim($_POST['full_name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $phone = trim($_POST['phone'] ?? '');
+    if ($phone === '') {
+        $phone = null; // optional field
+    } else {
+        $norm = normalize_au_phone($phone);
+        if ($norm === null) {
+            $errors[] = 'Please enter a valid Australian phone number (e.g., 0412 345 678 or +61 412 345 678).';
+        } else {
+            $phone = $norm; // store E.164
+        }
+    }
     $skills = trim($_POST['skills'] ?? '');
 
     // Server-side validation
@@ -135,8 +158,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             </div>
                             <div class="col-md-6">
                                 <label for="phone" class="form-label">Phone</label>
-                                <input type="tel" class="form-control" id="phone" name="phone" maxlength="30"
-                                       placeholder="+61 4xx xxx xxx">
+                                <input
+                                        type="tel"
+                                        class="form-control"
+                                        id="phone"
+                                        name="phone"
+                                        maxlength="30"
+                                        placeholder="+61 412 345 678"
+                                        inputmode="tel"
+                                        pattern="^(\+?61|0)\s?[2-478]\s?\d{2}\s?\d{3}\s?\d{3}$"
+                                >
                             </div>
                             <div class="col-md-6">
                                 <label for="profile_picture" class="form-label">Profile picture (JPG/PNG/WEBP, ≤
