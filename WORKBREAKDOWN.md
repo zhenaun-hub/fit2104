@@ -16,11 +16,11 @@
   - Delete event
   - Assign event to volunteer
 - Volunteer pages **(visible to admin only)**  (AUN)
-  - Register/ express interest as volunteer (profile picture upload) **(visible to public)**
-  - List volunteers
-  - Add volunteers
-  - Modify volunteer
-  - Delete volunteer
+  - Register/ express interest as volunteer (profile picture upload) **(visible to public)** ✅
+  - List volunteers ✅
+  - Add volunteers ✅
+  - Modify volunteer ✅
+  - Delete volunteer ✅
 - Partner organisation pages **(visible to admin only)**
   - List
   - View

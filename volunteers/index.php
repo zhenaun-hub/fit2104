@@ -61,12 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Attempt to delete file
         if ($pic !== '') {
-            $candidates = [
-                dirname(__DIR__) . '/' . ltrim($pic, '/\\'), // /Project/uploads/...
-            ];
-            foreach ($candidates as $fsPath) {
-                if (is_file($fsPath)) { @unlink($fsPath); break; }
-            }
+            $fsPath = dirname(__DIR__) . '/' . ltrim($pic, '/\\'); // /Project/volunteers/volunteer_profiles/...
+            if (is_file($fsPath)) { @unlink($fsPath); }
         }
     }
 
