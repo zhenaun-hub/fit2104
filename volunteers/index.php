@@ -138,7 +138,7 @@ require_once __DIR__ . '/../components/footer.php';
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h1 class="h4 m-0">Volunteers</h1>
         <div class="d-flex gap-2">
-            <a class="btn btn-primary" href="<?= e($BASE) ?>/volunteer_registration_form.php">+ Add volunteer</a>
+            <a class="btn btn-primary" href="<?= $BASE ?>/add.php">Add Volunteer</a>
             <a class="btn btn-outline-secondary" href="<?= e($ROOT) ?>/index.php">Back to Home</a>
         </div>
     </div>

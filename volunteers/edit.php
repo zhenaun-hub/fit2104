@@ -193,15 +193,6 @@ require_once __DIR__ . '/../components/footer.php';
 <?php renderNavbar('volunteers'); ?>
 
 <main class="container my-4">
-    <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="<?= e($ROOT) ?>/index.php">Home</a></li>
-            <li class="breadcrumb-item"><a href="<?= e($BASE) ?>/index.php">Volunteers</a></li>
-            <li class="breadcrumb-item"><a href="<?= e($BASE) ?>/view.php?id=<?= (int)$vol['volunteer_id'] ?>"><?= e($vol['full_name']) ?></a></li>
-            <li class="breadcrumb-item active" aria-current="page">Edit</li>
-        </ol>
-    </nav>
-
     <div class="card shadow-sm">
         <div class="card-body">
             <div class="d-flex align-items-start gap-3 mb-3">
