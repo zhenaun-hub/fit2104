@@ -1,18 +1,23 @@
 <?php
 declare(strict_types=1);
 
-// Shared components + DB connection
-require_once __DIR__ . '/../components/navbar.php';
-require_once __DIR__ . '/../components/footer.php';
+// DB + helpers
 require_once __DIR__ . '/../db.php';
+
+// Start session for CSRF token (safe to call even if already started)
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+if (empty($_SESSION['csrf_vol'])) {
+    $_SESSION['csrf_vol'] = bin2hex(random_bytes(16));
+}
+$csrf = $_SESSION['csrf_vol'];
 
 // PDO connection
 $dbh = getPdoConnection();
 
 // Helpers
 function e($v): string { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
-
-// For building query strings while preserving some parameters
 function qs(array $replace = [], array $remove = []): string {
     $q = $_GET;
     foreach ($remove as $key) unset($q[$key]);
@@ -21,12 +26,58 @@ function qs(array $replace = [], array $remove = []): string {
 }
 
 // Base paths
-$BASE = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
+$BASE = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\'); // /Project/volunteers
 if ($BASE === '/') $BASE = '';
-$ROOT = rtrim(dirname($BASE), '/\\');
+$ROOT = rtrim(dirname($BASE), '/\\');                   // /Project
 if ($ROOT === '/') $ROOT = '';
 
-// Search + pagination
+// --- Handle actions (POST) ---------------------------------------------------
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $token  = $_POST['csrf']   ?? '';
+    $action = $_POST['action'] ?? '';
+    $idRaw  = $_POST['id']     ?? '';
+
+    if (!hash_equals($csrf, $token)) {
+        http_response_code(400);
+        exit('Invalid CSRF token');
+    }
+    if (!ctype_digit((string)$idRaw)) {
+        http_response_code(400);
+        exit('Bad id');
+    }
+    $id = (int)$idRaw;
+
+    if ($action === 'toggle') {
+        $stmt = $dbh->prepare('UPDATE volunteers SET status = CASE WHEN status = 1 THEN 0 ELSE 1 END WHERE volunteer_id = :id');
+        $stmt->execute([':id' => $id]);
+    } elseif ($action === 'delete') {
+        // Fetch profile picture before deletion to delete file
+        $ps = $dbh->prepare('SELECT profile_picture FROM volunteers WHERE volunteer_id = :id');
+        $ps->execute([':id' => $id]);
+        $pic = (string)($ps->fetchColumn() ?: '');
+
+        $del = $dbh->prepare('DELETE FROM volunteers WHERE volunteer_id = :id');
+        $del->execute([':id' => $id]);
+
+        // Attempt to delete file
+        if ($pic !== '') {
+            $candidates = [
+                dirname(__DIR__) . '/' . ltrim($pic, '/\\'), // /Project/uploads/...
+            ];
+            foreach ($candidates as $fsPath) {
+                if (is_file($fsPath)) { @unlink($fsPath); break; }
+            }
+        }
+    }
+
+    // Redirect back
+    $qsCurrent = $_SERVER['QUERY_STRING'] ?? '';
+    $back = $BASE . '/index.php' . ($qsCurrent ? '?' . $qsCurrent : '');
+    header('Location: ' . $back);
+    exit;
+}
+
+// --- Search + pagination -----------------------------------------------------
 $q = trim($_GET['q'] ?? '');
 $perPage = (int)($_GET['per_page'] ?? 10);
 if ($perPage < 1)   $perPage = 10;
@@ -36,13 +87,13 @@ $page = (int)($_GET['page'] ?? 1);
 if ($page < 1) $page = 1;
 $offset = ($page - 1) * $perPage;
 
-// Build SQL
 $where  = '';
 $params = [];
-
 if ($q !== '') {
-    $where = "WHERE full_name LIKE :q OR email LIKE :q OR phone LIKE :q";
-    $params[':q'] = '%' . $q . '%';
+    $where = "WHERE full_name LIKE :q1 OR email LIKE :q2 OR phone LIKE :q3";
+    $params[':q1'] = '%' . $q . '%';
+    $params[':q2'] = '%' . $q . '%';
+    $params[':q3'] = '%' . $q . '%';
 }
 
 // Count
@@ -59,13 +110,15 @@ $listSql = "SELECT volunteer_id, full_name, email, phone, skills, profile_pictur
             $where
             ORDER BY volunteer_id DESC
             LIMIT :limit OFFSET :offset";
-
 $listStmt = $dbh->prepare($listSql);
 foreach ($params as $k => $v) $listStmt->bindValue($k, $v);
 $listStmt->bindValue(':limit', $perPage, PDO::PARAM_INT);
 $listStmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $listStmt->execute();
 $rows = $listStmt->fetchAll();
+
+require_once __DIR__ . '/../components/navbar.php';
+require_once __DIR__ . '/../components/footer.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -78,9 +131,8 @@ $rows = $listStmt->fetchAll();
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
           crossorigin="anonymous">
     <style>
-        .avatar {
-            width: 40px; height: 40px; object-fit: cover;
-        }
+        .avatar { width: 40px; height: 40px; object-fit: cover; }
+        .actions form { display: inline-block; }
     </style>
 </head>
 <body>
@@ -90,9 +142,7 @@ $rows = $listStmt->fetchAll();
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h1 class="h4 m-0">Volunteers</h1>
         <div class="d-flex gap-2">
-            <a class="btn btn-primary" href="<?= e($BASE) ?>/volunteer_registration_form.php">
-                + Add volunteer
-            </a>
+            <a class="btn btn-primary" href="<?= e($BASE) ?>/volunteer_registration_form.php">+ Add volunteer</a>
             <a class="btn btn-outline-secondary" href="<?= e($ROOT) ?>/index.php">Back to Home</a>
         </div>
     </div>
@@ -129,11 +179,12 @@ $rows = $listStmt->fetchAll();
                         <th>Email</th>
                         <th>Phone</th>
                         <th style="width:120px;">Status</th>
+                        <th style="width:220px;">Actions</th>
                     </tr>
                     </thead>
                     <tbody>
                     <?php if (!$rows): ?>
-                        <tr><td colspan="5" class="text-center py-4 text-muted">No volunteers found.</td></tr>
+                        <tr><td colspan="6" class="text-center py-4 text-muted">No volunteers found.</td></tr>
                     <?php else: foreach ($rows as $r): ?>
                         <tr>
                             <td class="text-muted">#<?= (int)$r['volunteer_id'] ?></td>
@@ -141,7 +192,7 @@ $rows = $listStmt->fetchAll();
                                 <div class="d-flex align-items-center gap-2">
                                     <?php if (!empty($r['profile_picture'])): ?>
                                         <img class="avatar rounded-circle border"
-                                             src="<?= e($ROOT . '/' . $r['profile_picture']) ?>"
+                                             src="<?= e($ROOT . '/' . ltrim((string)$r['profile_picture'], '/\\')) ?>"
                                              alt="Avatar of <?= e($r['full_name']) ?>">
                                     <?php else: ?>
                                         <div class="avatar rounded-circle bg-light border d-flex justify-content-center align-items-center">
@@ -167,6 +218,26 @@ $rows = $listStmt->fetchAll();
                                 $label      = $active ? 'Active' : 'Inactive';
                                 ?>
                                 <span class="badge <?= $badgeClass ?>"><?= $label ?></span>
+                            </td>
+                            <td class="actions">
+                                <!-- Toggle status -->
+                                <form method="post" class="me-1">
+                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                    <input type="hidden" name="id" value="<?= (int)$r['volunteer_id'] ?>">
+                                    <input type="hidden" name="action" value="toggle">
+                                    <button type="submit"
+                                            class="btn btn-sm <?= $active ? 'btn-warning' : 'btn-success' ?>">
+                                        <?= $active ? 'Set Inactive' : 'Set Active' ?>
+                                    </button>
+                                </form>
+
+                                <!-- Delete -->
+                                <form method="post" onsubmit="return confirm('Delete this volunteer? This cannot be undone.');">
+                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                    <input type="hidden" name="id" value="<?= (int)$r['volunteer_id'] ?>">
+                                    <input type="hidden" name="action" value="delete">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
                             </td>
                         </tr>
                     <?php endforeach; endif; ?>
