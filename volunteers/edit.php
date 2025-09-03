@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-// ---- Bootstrapping ----------------------------------------------------------
 require_once __DIR__ . '/../db.php';
 
 // Accepts formats like "0412 345 678", "+61 412 345 678", "03 9123 4567" etc.
@@ -57,7 +56,6 @@ $skills    = $_POST['skills']    ?? (string)$vol['skills'];
 $status    = isset($_POST['status']) ? 1 : (int)$vol['status'];
 $remove_photo = isset($_POST['remove_photo']);
 
-// ---- Handle POST (update) ---------------------------------------------------
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // CSRF
     if (!hash_equals($csrf, (string)($_POST['csrf'] ?? ''))) {
@@ -116,12 +114,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (!isset($allowed[$mime])) {
                     $errors[] = 'Only JPG, PNG, or WEBP images are allowed.';
                 } else {
-                    // Ensure dir exists: /volunteers/volunteer_profiles
                     $relDir     = 'volunteers/volunteer_profiles';
                     $uploadsDir = dirname(__DIR__) . '/volunteers/volunteer_profiles';
                     if (!is_dir($uploadsDir)) mkdir($uploadsDir, 0775, true);
 
-                    // Generate unique filename
                     $ext      = $allowed[$mime];
                     $filename = sprintf('vol_%s.%s', bin2hex(random_bytes(8)), $ext);
                     $destPath = $uploadsDir . '/' . $filename;
@@ -131,13 +127,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     } elseif (!move_uploaded_file($file['tmp_name'], $destPath)) {
                         $errors[] = 'Could not save the uploaded file.';
                     } else {
-                        // Delete the old file if there was one (and we aren’t already removing)
                         if (!$remove_photo && $newProfilePath) {
                             $oldPath = dirname(__DIR__) . '/' . ltrim($newProfilePath, '/\\');
                             if (is_file($oldPath)) { @unlink($oldPath); }
                         }
-                        // Save the new relative path
-                        $newProfilePath = $relDir . '/' . $filename; // e.g., volunteers/volunteer_profiles/xxx.jpg
+                        $newProfilePath = $relDir . '/' . $filename;
                     }
                 }
             }
@@ -173,12 +167,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $errors[] = 'Update failed.';
         } catch (PDOException $e) {
-            $errors[] = 'Database error: ' . $e->getMessage(); // or log instead
+            $errors[] = 'Database error: ' . $e->getMessage();
         }
     }
 }
 
-// Include components only after we’re done handling redirects
 require_once __DIR__ . '/../components/navbar.php';
 require_once __DIR__ . '/../components/footer.php';
 ?>
