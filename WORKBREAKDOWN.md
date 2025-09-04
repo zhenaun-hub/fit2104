@@ -8,7 +8,7 @@
   - Admin Dashboard
   - Admin Login
   
-- Event pages **(visible to admin only)**
+- Event pages **(visible to admin only)** ✅ (AUN)
   - List events
   - View event details
   - Add event
