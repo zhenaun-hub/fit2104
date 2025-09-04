@@ -8,7 +8,7 @@
   - Admin Dashboard
   - Admin Login
   
-- Event pages **(visible to admin only, atleast to modify events, users should be able to list them I assume)**
+- Event pages **(visible to admin only, atleast to modify events, users should be able to list them I assume)** ✅ (AUN)
   - List events
   - View event details
   - Add event
