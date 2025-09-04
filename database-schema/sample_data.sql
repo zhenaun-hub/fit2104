@@ -18,40 +18,41 @@ VALUES ('River Helpers', 'Mia Thompson', 'contact@riverhelpers.org', '+61 3 9000
 -- VOLUNTEERS
 INSERT INTO `volunteers` (`full_name`, `email`, `phone`, `skills`, `profile_picture`, `status`)
 VALUES ('Aria Lewis', 'aria.lewis@example.com', '+61 412 000 001', 'First aid; Event setup',
-        'uploads/profiles/v001.jpg', 1),
+        'volunteers/volunteer_profiles/v001.png', 1),
        ('Benjamin Hall', 'ben.hall@example.com', '+61 412 000 002', 'Food handling; Logistics',
-        'uploads/profiles/v002.jpg', 1),
+        'volunteers/volunteer_profiles/v002.png', 1),
        ('Charlotte King', 'charlotte.king@example.com', '+61 412 000 003', 'Tutoring; Mentoring',
-        'uploads/profiles/v003.jpg', 0),
+        'volunteers/volunteer_profiles/v003.png', 0),
        ('Daniel Wright', 'daniel.wright@example.com', '+61 412 000 004', 'IT support; Web updates',
-        'uploads/profiles/v004.jpg', 0),
+        'volunteers/volunteer_profiles/v004.png', 0),
        ('Emily Scott', 'emily.scott@example.com', '+61 412 000 005', 'Gardening; Planting; Mulching',
-        'uploads/profiles/v005.jpg', 0),
+        'volunteers/volunteer_profiles/v005.png', 0),
        ('Felix Turner', 'felix.turner@example.com', '+61 412 000 006', 'Transport; Heavy lifting',
-        'uploads/profiles/v006.jpg', 1),
+        'volunteers/volunteer_profiles/v006.png', 1),
        ('Grace Adams', 'grace.adams@example.com', '+61 412 000 007', 'Photography; Social media',
-        'uploads/profiles/v007.jpg', 0),
+        'volunteers/volunteer_profiles/v007.png', 0),
        ('Hugo Baker', 'hugo.baker@example.com', '+61 412 000 008', 'Cooking; Packing hampers',
-        'uploads/profiles/v008.jpg', 0),
-       ('Ivy Parker', 'ivy.parker@example.com', '+61 412 000 009', 'Animal care; Admin', 'uploads/profiles/v009.jpg',
-        0),
+        'volunteers/volunteer_profiles/v008.png', 0),
+       ('Ivy Parker', 'ivy.parker@example.com', '+61 412 000 009', 'Animal care; Admin',
+        'volunteers/volunteer_profiles/v009.png', 0),
        ('Jay Cooper', 'jay.cooper@example.com', '+61 412 000 010', 'Public speaking; Fundraising',
-        'uploads/profiles/v010.jpg', 1);
+        'volunteers/volunteer_profiles/v010.png', 1);
+
 
 -- USERS (password hash is hashed for the string "password")
 -- Hash used: $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi
 INSERT INTO `users` (`username`, `password`, `is_admin`, `volunteer_id`)
 VALUES ('amy', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, NULL),
-       ('aria', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 1),
-       ('bob', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
-       ('carol', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
-       ('dave', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
-       ('erin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
-       ('frank', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
-       ('grace', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
-       ('heidi', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
-       ('ivan', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
-       ('judy', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL);
+       ('aria.lewis', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 1),
+       ('benjamin.hall', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 2),
+       ('charlotte.king', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 3),
+       ('daniel.wright', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 4),
+       ('emily.scott', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 5),
+       ('felix.turner', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 6),
+       ('grace.adams', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 7),
+       ('hugo.baker', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 8),
+       ('ivy.parker', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 9),
+       ('jay.cooper', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 10);
 
 -- EVENTS (organisation_id 1..10 exist from previous insert)
 INSERT INTO `events` (`title`, `location`, `description`, `date`, `organisation_id`)
@@ -91,7 +92,8 @@ VALUES (1, 1),
 
 -- CONTACT MESSAGES
 INSERT INTO `contact_messages` (`full_name`, `email`, `phone`, `message`, `replied`, `created_at`, `replied_at`)
-VALUES ('Liam Taylor', 'liam.taylor@example.com', '+61 412 111 111', 'Hi, I\'d like to know more about upcoming cleanups.', 0, '2025-08-31 08:30:00', NULL),
+VALUES ('Liam Taylor', 'liam.taylor@example.com', '+61 412 111 111',
+        'Hi, I\'d like to know more about upcoming cleanups.', 0, '2025-08-31 08:30:00', NULL),
        ('Olivia Brown', 'olivia.brown@example.com', NULL, 'Our organisation is interested in partnering for a book drive.', 1, '2025-08-30 10:15:00', '2025-08-31 12:00:00'),
        ('Noah Smith', 'noah.smith@example.com', '+61 3 9555 1234', 'Can I volunteer for the pantry packing this weekend?', 0, '2025-09-01 09:05:00', NULL),
        ('Ava Wilson', 'ava.wilson@example.com', '+61 400 222 333', 'I have a team of 5 available for a beach clean.', 1, '2025-09-01 11:45:00', '2025-09-01 15:20:00'),
