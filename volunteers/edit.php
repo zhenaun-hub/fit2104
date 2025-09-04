@@ -220,7 +220,6 @@ require_once __DIR__ . '/../components/footer.php';
                 <?php endif; ?>
                 <div>
                     <h1 class="h4 mb-1">Edit <?= e($vol['full_name']) ?></h1>
-                    <div class="text-muted">ID #<?= (int)$vol['volunteer_id'] ?></div>
                 </div>
             </div>
 

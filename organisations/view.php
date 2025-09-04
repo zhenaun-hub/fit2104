@@ -107,7 +107,6 @@ require_once __DIR__ . '/../components/footer.php';
             <div class="d-flex flex-wrap justify-content-between align-items-start">
                 <div>
                     <h1 class="h4 mb-2"><?= e($org['org_name']) ?></h1>
-                    <div class="text-muted">ID #<?= (int)$org['organisation_id'] ?></div>
                 </div>
                 <div class="d-flex gap-2">
                     <a class="btn btn-outline-secondary" href="<?= e($BASE) ?>/index.php">Back to list</a>
