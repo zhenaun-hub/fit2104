@@ -28,6 +28,14 @@ $user = requireAdmin();
         <div class="col-md-6 col-lg-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
+                    <h5 class="card-title">Events</h5>
+                    <p class="card-text">Manage events.</p>
+                    <a href="../events/index.php" class="btn btn-primary">Open</a>
+                </div>
+            </div>
+        </div><div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
                     <h5 class="card-title">Users</h5>
                     <p class="card-text">Manage application users and permissions.</p>
                     <a href="users/index.php" class="btn btn-primary">Open</a>

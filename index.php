@@ -40,9 +40,10 @@ renderNavbar('home');
                             <a class="btn btn-primary btn-lg" href="admin/index.php">Go to admin dashboard</a>
                         <?php elseif (!empty($volunteerId)): ?>
                             <a class="btn btn-primary btn-lg" href="volunteers/edit.php?id=<?= (int)$volunteerId ?>">Edit my profile</a>
+                            <a class="btn btn-primary btn-lg" href="volunteers/my_events.php">My assigned events</a>
                         <?php endif; ?>
                     <?php endif; ?>
-                    <a class="btn btn-outline-primary btn-lg" href="#">Browse events</a>
+<!--                    <a class="btn btn-outline-primary btn-lg" href="events/index.php">Browse events</a>-->
                     <a class="btn btn-outline-secondary btn-lg" href="contact.php">Contact us</a>
                 </div>
             </div>
@@ -63,15 +64,15 @@ renderNavbar('home');
 
 <main class="container my-5">
     <div class="row g-4">
-        <div class="col-md-6 col-lg-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <h5 class="card-title">Events</h5>
-                    <p class="card-text">View upcoming events and explore details. Admins can add, edit, and manage signups.</p>
-                    <a href="#" class="btn btn-primary">View events</a>
-                </div>
-            </div>
-        </div>
+<!--        <div class="col-md-6 col-lg-4">-->
+<!--            <div class="card h-100 shadow-sm">-->
+<!--                <div class="card-body">-->
+<!--                    <h5 class="card-title">Events</h5>-->
+<!--                    <p class="card-text">View upcoming events and explore details. Admins can add, edit, and manage signups.</p>-->
+<!--                    <a href="#" class="btn btn-primary">View events</a>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
         <div class="col-md-6 col-lg-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
@@ -88,7 +89,7 @@ renderNavbar('home');
                     <h5 class="card-title">Admin</h5>
                     <p class="card-text">Manage users, events, volunteers, and contact messages.</p>
                     <?php if ($isAdmin): // this is a check to see if the user is an admin ?>
-                        <a href="admin_dashboard.php" class="btn btn-primary">Open dashboard</a>
+                        <a href="admin/index.php" class="btn btn-primary">Open dashboard</a>
                     <?php else: ?>
                         <a href="login.php" class="btn btn-outline-secondary">Admin login</a>
                     <?php endif; ?>

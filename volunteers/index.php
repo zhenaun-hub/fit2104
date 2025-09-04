@@ -75,7 +75,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-// --- Search + pagination -----------------------------------------------------
 $q = trim($_GET['q'] ?? '');
 $perPage = (int)($_GET['per_page'] ?? 10);
 if ($perPage < 1)   $perPage = 10;
