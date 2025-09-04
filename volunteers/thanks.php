@@ -26,7 +26,8 @@ if ($ROOT === '/') $ROOT = '';
             <div class="card shadow-sm">
                 <div class="card-body text-center py-5">
                     <h1 class="h3 mb-3">Thank you!</h1>
-                    <p class="lead mb-4">Your registration has been received.</p>
+                    <p class="lead mb-4">Your registration has been received, you will recieve your login details via email if your application is approved.</p>
+                    
                     <div class="d-flex justify-content-center gap-2">
                         <a class="btn btn-primary" href="<?= e($ROOT) ?>/index.php">Back to Home</a>
                         <a class="btn btn-outline-secondary" href="<?= e($BASE) ?>/volunteer_registration_form.php">Register

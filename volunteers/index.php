@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 // DB + helpers
 require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/../authentication.php';
+requireAdmin();
 
 // Start session for CSRF token (safe to call even if already started)
 if (session_status() !== PHP_SESSION_ACTIVE) {

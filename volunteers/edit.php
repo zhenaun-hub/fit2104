@@ -2,6 +2,13 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/../authentication.php';
+// Allow admin or the hired volunteer themselves to edit
+if (isset($_GET['id']) && ctype_digit((string)$_GET['id'])) {
+    requireAdminOrSelfVolunteer((int)$_GET['id']);
+} else {
+    requireAdmin();
+}
 
 // Accepts formats like "0412 345 678", "+61 412 345 678", "03 9123 4567" etc.
 // Returns "+61XXXXXXXXX" on success, or null on invalid.
@@ -17,6 +24,7 @@ function normalize_au_phone(string $raw): ?string {
 if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 if (empty($_SESSION['csrf_vol'])) $_SESSION['csrf_vol'] = bin2hex(random_bytes(16));
 $csrf = $_SESSION['csrf_vol'];
+$isAdmin = !empty($_SESSION['is_admin']);
 
 function e($v): string { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 
@@ -53,7 +61,7 @@ $full_name = $_POST['full_name'] ?? (string)$vol['full_name'];
 $email     = $_POST['email']     ?? (string)$vol['email'];
 $phone     = $_POST['phone']     ?? (string)$vol['phone'];
 $skills    = $_POST['skills']    ?? (string)$vol['skills'];
-$status    = isset($_POST['status']) ? 1 : (int)$vol['status'];
+$status    = (int)$vol['status'];
 $remove_photo = isset($_POST['remove_photo']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -78,7 +86,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
     $skills    = trim($skills);
-    $status    = $status ? 1 : 0;
+    // Only admins can change status; regular volunteers' status is preserved
+    if ($isAdmin) {
+        $status = isset($_POST['status']) ? 1 : 0;
+    } else {
+        $status = (int)$vol['status'];
+    }
 
     if ($full_name === '') $errors[] = 'Full name is required.';
     if ($email === '') {
@@ -253,11 +266,17 @@ require_once __DIR__ . '/../components/footer.php';
                     </div>
 
                     <div class="col-md-6">
-                        <label for="status" class="form-label d-block">Status</label>
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" id="status" name="status" value="1" <?= $status ? 'checked' : '' ?>>
-                            <label class="form-check-label" for="status"><?= $status ? 'Active' : 'Inactive' ?></label>
-                        </div>
+                        <label class="form-label d-block">Status</label>
+                        <?php if ($isAdmin): ?>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="status" name="status" value="1" <?= $status ? 'checked' : '' ?>>
+                                <label class="form-check-label" for="status"><?= $status ? 'Active' : 'Inactive' ?></label>
+                            </div>
+                        <?php else: ?>
+                            <div>
+                                <span class="badge <?= $status ? 'bg-success' : 'bg-secondary' ?>"><?= $status ? 'Active' : 'Inactive' ?></span>
+                            </div>
+                        <?php endif; ?>
                     </div>
 
                     <div class="col-12">

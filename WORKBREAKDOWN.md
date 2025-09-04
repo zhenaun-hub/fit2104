@@ -2,13 +2,13 @@
 
 - Home Page ✅ (FAYE)
 
-- Contact Us
+- Contact Us ✅ (FAYE), may want to double check requirements later, this prepares a mail() invocation but it's a placeholder for the purposes of this assignment
 
-- Admin/user pages
+- Admin/user pages ✅ (FAYE)
   - Admin Dashboard
   - Admin Login
   
-- Event pages **(visible to admin only)**
+- Event pages **(visible to admin only, atleast to modify events, users should be able to list them I assume)**
   - List events
   - View event details
   - Add event
@@ -19,7 +19,7 @@
   - Register/ express interest as volunteer (profile picture upload) **(visible to public)** 
   - List volunteers 
   - Add volunteers 
-  - Modify volunteer 
+  - Modify volunteer **(volunteers can modify some aspects about themselves)** (modified by Faye)
   - Delete volunteer 
 - Partner organisation pages **(visible to admin only)** ✅ (AUN)
   - List
@@ -27,9 +27,10 @@
   - Add
   - Modify
   - Delete
-- User pages  **(visible to admin only)**
+- User pages ✅ (FAYE) **(visible to admin only)**
   - List
   - View
   - Add
   - Modify
   - Delete
+

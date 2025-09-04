@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/../authentication.php';
+requireAdmin();
 
 if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 if (empty($_SESSION['csrf_org'])) $_SESSION['csrf_org'] = bin2hex(random_bytes(16));

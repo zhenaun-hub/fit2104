@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $phone = null;
     }
 
-    // Optional profile picture
+    // Optional profile picture (I'll store this in the filesystem with reference in the DB)
     $profilePath = null;
     if (!empty($_FILES['profile_picture']['name'])) {
         $file = $_FILES['profile_picture'];
@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // Insert (status defaults to 0 = inactive)
+    // Insert (status defaults to 0 = inactive, since the volunteer is not active until they are approved by an admin anyways)
     if (!$errors) {
         try {
             $stmt = $dbh->prepare(
@@ -140,6 +140,7 @@ require_once __DIR__ . '/../components/footer.php';
     <div class="card shadow-sm">
         <div class="card-body">
             <h1 class="h4 mb-3">Volunteer registration</h1>
+            <p class="text-muted">Please fill out the form below to register as a volunteer. You will receive an email with your login details once your registration is approved.</p>
 
             <?php if (!empty($errors)): ?>
                 <div class="alert alert-danger">

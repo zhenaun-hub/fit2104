@@ -3,6 +3,13 @@ declare(strict_types=1);
 
 // --- Bootstrapping / helpers -------------------------------------------------
 require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/../authentication.php';
+// Allow admin or the hired volunteer themselves to view
+if (isset($_GET['id']) && ctype_digit((string)$_GET['id'])) {
+    requireAdminOrSelfVolunteer((int)$_GET['id']);
+} else {
+    requireAdmin();
+}
 
 if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 if (empty($_SESSION['csrf_vol'])) $_SESSION['csrf_vol'] = bin2hex(random_bytes(16));

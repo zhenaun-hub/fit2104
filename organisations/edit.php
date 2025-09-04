@@ -2,6 +2,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/../authentication.php';
+requireAdmin();
 
 if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 if (empty($_SESSION['csrf_org'])) $_SESSION['csrf_org'] = bin2hex(random_bytes(16));
@@ -12,7 +14,7 @@ function e($v): string
     return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-// AU phone normaliser: returns "+61XXXXXXXXX" or null
+// this just formats phone numbers
 function normalize_au_phone(string $raw): ?string
 {
     $s = preg_replace('/\s+|[-().]/', '', $raw);

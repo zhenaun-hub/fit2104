@@ -22,3 +22,7 @@
 </form>
 </body>
 </html>
+
+<!--
+    This is the organisation registration form.
+    Not sure if we still need this?

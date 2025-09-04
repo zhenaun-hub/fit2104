@@ -1,18 +1,6 @@
--- Sample data: 10 rows per table
 START TRANSACTION;
 
--- USERS
-INSERT INTO `users` (`username`, `password`)
-VALUES ('alice', 'password'),
-       ('bob', 'password'),
-       ('carol', 'password'),
-       ('dave', 'password'),
-       ('erin', 'password'),
-       ('frank', 'password'),
-       ('grace', 'password'),
-       ('heidi', 'password'),
-       ('ivan', 'password'),
-       ('judy', 'password');
+-- USERS moved below VOLUNTEERS to satisfy FK (users.volunteer_id -> volunteers.volunteer_id)
 
 -- ORGANISATIONS
 INSERT INTO `organisations` (`org_name`, `contact_person_full_name`, `email`, `phone`)
@@ -50,6 +38,21 @@ VALUES ('Aria Lewis', 'aria.lewis@example.com', '+61 412 000 001', 'First aid; E
        ('Jay Cooper', 'jay.cooper@example.com', '+61 412 000 010', 'Public speaking; Fundraising',
         'uploads/profiles/v010.jpg', 1);
 
+-- USERS (password hash is hashed for the string "password")
+-- Hash used: $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi
+INSERT INTO `users` (`username`, `password`, `is_admin`, `volunteer_id`)
+VALUES ('amy', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, NULL),
+       ('aria', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, 1),
+       ('bob', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
+       ('carol', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
+       ('dave', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
+       ('erin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
+       ('frank', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
+       ('grace', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
+       ('heidi', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
+       ('ivan', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL),
+       ('judy', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 0, NULL);
+
 -- EVENTS (organisation_id 1..10 exist from previous insert)
 INSERT INTO `events` (`title`, `location`, `description`, `date`, `organisation_id`)
 VALUES ('Yarra River Cleanup', 'Melbourne CBD', 'Quarterly litter collection along the Yarra.', '2025-09-01 10:00:00',
@@ -85,5 +88,14 @@ VALUES (1, 1),
        (8, 8),
        (9, 9),
        (10, 10);
+
+-- CONTACT MESSAGES
+INSERT INTO `contact_messages` (`full_name`, `email`, `phone`, `message`, `replied`, `created_at`, `replied_at`)
+VALUES ('Liam Taylor', 'liam.taylor@example.com', '+61 412 111 111', 'Hi, I\'d like to know more about upcoming cleanups.', 0, '2025-08-31 08:30:00', NULL),
+       ('Olivia Brown', 'olivia.brown@example.com', NULL, 'Our organisation is interested in partnering for a book drive.', 1, '2025-08-30 10:15:00', '2025-08-31 12:00:00'),
+       ('Noah Smith', 'noah.smith@example.com', '+61 3 9555 1234', 'Can I volunteer for the pantry packing this weekend?', 0, '2025-09-01 09:05:00', NULL),
+       ('Ava Wilson', 'ava.wilson@example.com', '+61 400 222 333', 'I have a team of 5 available for a beach clean.', 1, '2025-09-01 11:45:00', '2025-09-01 15:20:00'),
+       ('Ethan Davis', 'ethan.davis@example.com', NULL, 'Do you accept donated tools for planting events?', 0, '2025-09-02 14:10:00', NULL),
+       ('Mia Johnson', 'mia.johnson@example.com', '+61 413 987 654', 'Please add me to the mailing list for festival volunteering.', 0, '2025-09-03 16:25:00', NULL);
 
 COMMIT;

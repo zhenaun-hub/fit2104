@@ -17,7 +17,13 @@ require __DIR__ . '/components/footer.php';
     </style>
     </head>
 <body>
-<?php renderNavbar('home'); ?>
+<?php
+if (session_status() !== PHP_SESSION_ACTIVE) { session_start(); }
+$isLoggedIn = !empty($_SESSION['user_id']);
+$isAdmin = !empty($_SESSION['is_admin']);
+$volunteerId = $_SESSION['volunteer_id'] ?? null;
+renderNavbar('home');
+?>
 
 <header class="hero">
     <div class="container">
@@ -26,8 +32,18 @@ require __DIR__ . '/components/footer.php';
                 <h1 class="display-5 fw-semibold">Connect volunteers, organisations, and community events</h1>
                 <p class="lead text-secondary mt-3">This web application for CommunityLink helps manage event planning, volunteering and partner recruitment management.</p>
                 <div class="mt-4 d-flex gap-2">
-                    <a class="btn btn-primary btn-lg" href="volunteers/volunteer_registration_form.php">Become a volunteer</a>
+                    <?php if (!$isLoggedIn): ?>
+                        <a class="btn btn-primary btn-lg" href="volunteers/volunteer_registration_form.php">Become a volunteer</a>
+                        <a class="btn btn-outline-secondary btn-lg" href="login.php">Login</a>
+                    <?php else: ?>
+                        <?php if ($isAdmin): ?>
+                            <a class="btn btn-primary btn-lg" href="admin/index.php">Go to admin dashboard</a>
+                        <?php elseif (!empty($volunteerId)): ?>
+                            <a class="btn btn-primary btn-lg" href="volunteers/edit.php?id=<?= (int)$volunteerId ?>">Edit my profile</a>
+                        <?php endif; ?>
+                    <?php endif; ?>
                     <a class="btn btn-outline-primary btn-lg" href="#">Browse events</a>
+                    <a class="btn btn-outline-secondary btn-lg" href="contact.php">Contact us</a>
                 </div>
             </div>
             <div class="col-lg-5 mt-4 mt-lg-0">
@@ -65,21 +81,18 @@ require __DIR__ . '/components/footer.php';
                 </div>
             </div>
         </div>
-        <div class="col-md-6 col-lg-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <h5 class="card-title">Partner organisations</h5>
-                    <p class="card-text">Connect your organisation with CommunityLink to collaborate on events.</p>
-                    <a href="organisation_registration_form.php" class="btn btn-primary">Organisation signup</a>
-                </div>
-            </div>
-        </div>
+      
         <div class="col-md-6 col-lg-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
                     <h5 class="card-title">Admin</h5>
-                    <p class="card-text">Sign in to manage users, events, volunteers, and incoming contact messages.</p>
-                    <a href="login.php" class="btn btn-outline-secondary">Admin login</a>
+                    <p class="card-text">Manage users, events, volunteers, and contact messages.</p>
+                    <?php if ($isAdmin): // this is a check to see if the user is an admin ?>
+                        <a href="admin_dashboard.php" class="btn btn-primary">Open dashboard</a>
+                    <?php else: ?>
+                        <a href="login.php" class="btn btn-outline-secondary">Admin login</a>
+                    <?php endif; ?>
+                    
                 </div>
             </div>
         </div>
