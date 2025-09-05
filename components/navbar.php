@@ -54,9 +54,14 @@ function renderNavbar(string $active = ''): void
     <div class="collapse navbar-collapse" id="mainNav">
       <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
         <li class="nav-item"><a class="nav-link{$homeActive}" href="{$APP_BASE}/index.php">Home</a></li>
-        <!-- <li class="nav-item"><a class="nav-link{$eventsActive}" href="#">Events</a></li> -->
+HTML;
+
+    if ($isLoggedIn) {
+        echo '<li class="nav-item"><a class="nav-link' . $eventsActive . '" href="' . $APP_BASE . '/events/index.php">Events</a></li>';
+    }
+
+    echo <<<HTML
         <li class="nav-item"><a class="nav-link{$volunteerActive}" href="{$APP_BASE}/volunteers/volunteer_registration_form.php">Volunteer signup</a></li>
-        <!-- <li class="nav-item"><a class="nav-link{$organisationActive}" href="{$APP_BASE}/organisation_registration_form.php">Organisation signup</a></li>  not sure if we still need this?-->
         <li class="nav-item"><a class="nav-link{$contactActive}" href="{$APP_BASE}/contact.php">Contact</a></li>
         {$adminLink}
         {$authLinks}
