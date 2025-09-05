@@ -2,7 +2,7 @@
 
 - Home Page ✅ (FAYE)
 
-- Contact Us ✅ (FAYE), may want to double check requirements later, this prepares a mail() invocation but it's a placeholder for the purposes of this assignment
+- Contact Us ✅ (FAYE)
 
 - Admin/user pages ✅ (FAYE)
   - Admin Dashboard

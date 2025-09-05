@@ -14,6 +14,7 @@ if (isset($_GET['id']) && ctype_digit((string)$_GET['id'])) {
 if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 if (empty($_SESSION['csrf_vol'])) $_SESSION['csrf_vol'] = bin2hex(random_bytes(16));
 $csrf = $_SESSION['csrf_vol'];
+$isAdmin = !empty($_SESSION['is_admin']);
 
 function e($v): string { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 
@@ -45,6 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($action === 'toggle') {
+        if (!$isAdmin) { http_response_code(403); exit('Admins only.'); }
         $stmt = $dbh->prepare('UPDATE volunteers SET status = CASE WHEN status = 1 THEN 0 ELSE 1 END WHERE volunteer_id = :id');
         $stmt->execute([':id' => $volId]);
         header('Location: ' . $BASE . '/view.php?id=' . $volId);
@@ -52,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($action === 'delete') {
+        if (!$isAdmin) { http_response_code(403); exit('Admins only.'); }
         // get picture path before deletion
         $ps = $dbh->prepare('SELECT profile_picture FROM volunteers WHERE volunteer_id = :id');
         $ps->execute([':id' => $volId]);
@@ -137,18 +140,20 @@ require_once __DIR__ . '/../components/footer.php';
                             <span class="badge <?= $badgeClass ?>"><?= $label ?></span>
                         </div>
                         <div class="d-flex gap-2">
-                            <form method="post">
-                                <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                                <input type="hidden" name="action" value="toggle">
-                                <button class="btn <?= $active ? 'btn-warning' : 'btn-success' ?>" type="submit">
-                                    <?= $active ? 'Set Inactive' : 'Set Active' ?>
-                                </button>
-                            </form>
-                            <form method="post" onsubmit="return confirm('Delete this volunteer? This cannot be undone.');">
-                                <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                                <input type="hidden" name="action" value="delete">
-                                <button class="btn btn-outline-danger" type="submit">Delete</button>
-                            </form>
+                            <?php if ($isAdmin): ?>
+                                <form method="post">
+                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                    <input type="hidden" name="action" value="toggle">
+                                    <button class="btn <?= $active ? 'btn-warning' : 'btn-success' ?>" type="submit">
+                                        <?= $active ? 'Set Inactive' : 'Set Active' ?>
+                                    </button>
+                                </form>
+                                <form method="post" onsubmit="return confirm('Delete this volunteer? This cannot be undone.');">
+                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                    <input type="hidden" name="action" value="delete">
+                                    <button class="btn btn-outline-danger" type="submit">Delete</button>
+                                </form>
+                            <?php endif; ?>
                         </div>
                     </div>
 
@@ -176,7 +181,11 @@ require_once __DIR__ . '/../components/footer.php';
 
         </div>
         <div class="card-footer d-flex justify-content-between">
-            <a class="btn btn-outline-secondary" href="<?= e($BASE) ?>/index.php">Back to list</a>
+            <?php if ($isAdmin): ?>
+                <a class="btn btn-outline-secondary" href="<?= e($BASE) ?>/index.php">Back to list</a>
+            <?php else: ?>
+                <span></span>
+            <?php endif; ?>
             <a class="btn btn-outline-primary" href="<?= e($BASE) ?>/edit.php?id=<?= (int)$vol['volunteer_id'] ?>">Edit</a>
         </div>
     </div>

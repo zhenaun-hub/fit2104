@@ -14,7 +14,11 @@ $pdo = getPdoConnection();
 // Delete user
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete') {
     $id = (int)($_POST['id'] ?? 0);
-    if ($id > 0) {
+    if ($id > 0) { 
+        if ($id === (int)$_SESSION['user_id']) { // cannot delete your own account 
+            header('Location: index.php?self=1');
+            exit;
+        }
         $stmt = $pdo->prepare('DELETE FROM users WHERE user_id = :id');
         $stmt->execute([':id' => $id]);
         header('Location: index.php?deleted=1');
@@ -48,6 +52,7 @@ $rows = $pdo->query('SELECT u.user_id, u.username, u.is_admin, u.volunteer_id, v
     </div>
 
     <?php if (isset($_GET['deleted'])): ?><div class="alert alert-success">User deleted.</div><?php endif; ?>
+    <?php if (isset($_GET['self'])): ?><div class="alert alert-warning">You cannot delete your own account.</div><?php endif; ?>
 
     <div class="card shadow-sm">
         <div class="table-responsive">
@@ -71,11 +76,13 @@ $rows = $pdo->query('SELECT u.user_id, u.username, u.is_admin, u.volunteer_id, v
                         <td class="text-end">
                             <a class="btn btn-sm btn-primary" href="edit.php?id=<?= (int)$r['user_id'] ?>">Edit</a>
                             <a class="btn btn-sm btn-outline-secondary" href="view.php?id=<?= (int)$r['user_id'] ?>">View</a>
-                            <form method="post" class="d-inline" onsubmit="return confirm('Delete this user?');">
-                                <input type="hidden" name="id" value="<?= (int)$r['user_id'] ?>">
-                                <input type="hidden" name="action" value="delete">
-                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
-                            </form>
+                            <?php if ((int)$r['user_id'] !== (int)$_SESSION['user_id']): ?>
+                                <form method="post" class="d-inline" onsubmit="return confirm('Delete this user?');">
+                                    <input type="hidden" name="id" value="<?= (int)$r['user_id'] ?>">
+                                    <input type="hidden" name="action" value="delete">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            <?php endif; ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>

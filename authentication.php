@@ -4,9 +4,10 @@
 session_start();
 require_once __DIR__ . DIRECTORY_SEPARATOR . 'db.php';
 
-function getRelativePath($filename) {
-    $current_dir = substr(__DIR__, strlen($_SERVER['DOCUMENT_ROOT']));
-    return $current_dir . DIRECTORY_SEPARATOR . $filename;
+function app_base_path(): string {
+    $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/');
+    $parts = explode('/', trim($script, '/'));
+    return count($parts) > 0 ? '/' . $parts[0] : '';
 }
 
 function logoutUser(): void {
@@ -32,7 +33,7 @@ function currentUser(): ?array {
 function requireLogin(): array {
     $user = currentUser();
     if (!$user) {
-        header('Location: ' . getRelativePath('login.php')); // this doesn't work in some environments, so you might get a 404
+        header('Location: ' . app_base_path() . '/login.php');
         exit();
     }
     return $user;

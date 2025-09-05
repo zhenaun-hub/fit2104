@@ -1,7 +1,11 @@
 <?php
+
+
+
 declare(strict_types=1);
 
 require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/../authentication.php';
 requireAdmin();
 
 if (session_status() !== PHP_SESSION_ACTIVE) session_start();
@@ -72,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors) {
         try {
             $stmt = $dbh->prepare(
-                'INSERT INTO events (title, location, description, date, organisation_id)
+                'INSERT INTO events (`title`, `location`, `description`, `date`, `organisation_id`)
                  VALUES (:title, :location, :description, :date, :org_id)'
             );
             $ok = $stmt->execute([
